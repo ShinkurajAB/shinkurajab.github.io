@@ -317,6 +317,14 @@
             color: var(--text-muted);
             font-size: 0.9rem;
         }
+        .site-card:hover, .site-card:focus-visible { border-color: var(--accent-sky); }
+        .site-url {
+            display: block;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--accent-sky);
+            overflow-wrap: anywhere;
+        }
         /* Experience */
         .exp-list {
             display: flex;
@@ -376,6 +384,7 @@
             <a href="#" class="logo">Shinkuraj<span>.AB</span></a>
             <div class="nav-links">
                 <a href="#projects">Case Studies</a>
+                <a href="#sites">Live Sites</a>
                 <a href="#skills">Tech Stack</a>
                 <a href="#experience">Experience</a>
                 <a href="#contact">Contact</a>
@@ -531,6 +540,35 @@
             </div>
         </section>
 
+        <section id="sites">
+            <div class="section-header">
+                <h2>Sites I&rsquo;ve Worked On</h2>
+                <p>Web applications and websites from my working experience.</p>
+            </div>
+            <div class="skills-grid">
+                <a class="skill-box site-card" href="https://app.erpswitch.com.sa/" target="_blank" rel="noopener noreferrer">
+                    <h3>SWITCH ERP CRM</h3>
+                    <p>CRM project based in Saudi Arabia, with English and Arabic sign-in. Freelance project, built from scratch.</p>
+                    <span class="site-url">app.erpswitch.com.sa</span>
+                </a>
+                <a class="skill-box site-card" href="https://curriculumindia.com/" target="_blank" rel="noopener noreferrer">
+                    <h3>PCM Curriculum India</h3>
+                    <p>School education portal for Progressive Curriculum Management, with scholarships, timetables and digital content.</p>
+                    <span class="site-url">curriculumindia.com</span>
+                </a>
+                <a class="skill-box site-card" href="http://cwg.citizengulf.ae/" target="_blank" rel="noopener noreferrer">
+                    <h3>Citizen Watch Sales Application</h3>
+                    <p>Third-party sales application for Citizen Watch in Dubai. Freelance project, built from scratch.</p>
+                    <span class="site-url">cwg.citizengulf.ae</span>
+                </a>
+                <a class="skill-box site-card" href="https://arjunanatural.com/" target="_blank" rel="noopener noreferrer">
+                    <h3>Arjuna Natural</h3>
+                    <p>Production and manufacturing company in India making standardised botanical extracts for human and animal nutrition. Founded in 1989, it serves customers in over 70 countries. I worked on the Production, Sales and Purchase areas, with SAP Business One as the core backend.</p>
+                    <span class="site-url">arjunanatural.com</span>
+                </a>
+            </div>
+        </section>
+
         <section id="skills">
             <div class="section-header">
                 <h2>Core Technical Stack</h2>
@@ -577,7 +615,8 @@
                 <div class="exp-item">
                     <div class="exp-role">Software Developer (.NET Full Stack)</div>
                     <div class="exp-company">Arjuna Natural Ltd &bull; Manufacturing &amp; Corporate Systems</div>
-                    <p class="exp-desc">Built and maintained internal enterprise applications, reporting dashboards, and SQL Server databases supporting manufacturing, quality assurance, and supply chain operations.</p>
+                    <p class="exp-desc">Built and maintained internal enterprise applications, reporting dashboards, and SQL Server databases supporting manufacturing, quality assurance, and supply chain operations. Worked on the Production, Sales and Purchase areas, with SAP Business One as the core backend.</p>
+                    <p class="exp-desc">Arjuna Natural is a botanical extract manufacturer with in-house research, production and quality control, serving customers in over 70 countries.</p>
                 </div>
             </div>
         </section>
