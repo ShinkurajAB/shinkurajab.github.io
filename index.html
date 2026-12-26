@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shinkuraj AB | Senior .NET Developer &amp; Technical Lead</title>
+    <style>
+        :root {
+            --bg-primary: #020617;
+            --bg-card: #0f172a;
+            --bg-badge: #1e293b;
+            --border-color: #1e293b;
+            --border-hover: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-sky: #38bdf8;
+            --accent-indigo: #818cf8;
+            --accent-emerald: #34d399;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-secondary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(2, 6, 23, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+        .logo span {
+            color: var(--accent-sky);
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .nav-links a:hover {
+            color: var(--accent-sky);
+        }
+        .btn-primary {
+            background-color: var(--accent-sky);
+            color: #020617;
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: inline-block;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #7dd3fc;
+        }
+        /* Hero */
+        header {
+            padding: 72px 0 88px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--accent-emerald);
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-emerald);
+        }
+        h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            margin-bottom: 20px;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, var(--accent-sky), var(--accent-indigo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin-bottom: 36px;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            max-width: 760px;
+            margin-bottom: 40px;
+        }
+        .metric-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: 12px;
+        }
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .metric-value.sky { color: var(--accent-sky); }
+        .metric-value.indigo { color: var(--accent-indigo); }
+        .metric-value.emerald { color: var(--accent-emerald); }
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .btn-large {
+            padding: 12px 22px;
+            font-size: 0.95rem;
+        }
+        .btn-secondary {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-hover);
+            color: var(--text-primary);
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: inline-block;
+            transition: background-color 0.2s;
+        }
+        .btn-secondary:hover {
+            background-color: var(--bg-badge);
+        }
+        /* Sections */
+        section {
+            padding: 72px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .section-header {
+            margin-bottom: 40px;
+        }
+        .section-header h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .section-header p {
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+        /* Case Studies */
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .project-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+        }
+        .project-card:hover {
+            border-color: var(--border-hover);
+        }
+        .project-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .project-category {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-sky);
+        }
+        .project-category.indigo { color: var(--accent-indigo); }
+        .project-category.emerald { color: var(--accent-emerald); }
+        .project-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 4px;
+        }
+        .role-pill {
+            background-color: var(--bg-badge);
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 9999px;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            font-size: 0.875rem;
+            margin-bottom: 24px;
+        }
+        .project-grid h4 {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .project-grid p {
+            color: var(--text-muted);
+        }
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+        }
+        .tech-tag {
+            background-color: var(--bg-badge);
+            color: #7dd3fc;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        /* Skills Matrix */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .skill-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+        }
+        .skill-box h3 {
+            color: var(--text-primary);
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .skill-box p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        /* Experience */
+        .exp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .exp-item {
+            border-left: 2px solid var(--accent-sky);
+            padding-left: 20px;
+        }
+        .exp-role {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .exp-company {
+            font-size: 0.875rem;
+            color: var(--accent-sky);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .exp-desc {
+            font-size: 0.925rem;
+            color: var(--text-muted);
+        }
+        /* Footer / Contact */
+        footer {
+            padding: 72px 0 48px;
+            text-align: center;
+        }
+        footer h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+        footer p {
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 0 auto 28px;
+        }
+        .copyright {
+            margin-top: 48px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        @media (max-width: 640px) {
+            h1 { font-size: 2.1rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">Shinkuraj<span>.AB</span></a>
+            <div class="nav-links">
+                <a href="#projects">Case Studies</a>
+                <a href="#skills">Tech Stack</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a href="#contact" class="btn-primary">Hire Me</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                Based in Dubai, UAE &bull; Available for Immediate Joining
+            </div>
+            <h1>
+                Senior .NET Developer &amp;<br>
+                <span class="gradient-text">Technical Lead</span>
+            </h1>
+            <p class="hero-subtitle">
+                11.6+ years of experience architecting high-volume enterprise web platforms, scalable REST APIs, Blazor applications, and seamless SAP Business One integrations.
+            </p>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">11.6+</div>
+                    <div class="metric-label">Years Experience</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value sky">60,000+</div>
+                    <div class="metric-label">Active Platform Users</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value indigo">12,000+</div>
+                    <div class="metric-label">Enterprise Institutions</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value emerald">10+</div>
+                    <div class="metric-label">Engineers Mentored</div>
+                </div>
+            </div>
+
+            <div class="cta-group">
+                <a href="mailto:shinkuraj@gmail.com" class="btn-primary btn-large">Email: shinkuraj@gmail.com</a>
+                <a href="tel:+971556714336" class="btn-secondary">Call / WhatsApp: +971 55 671 4336</a>
+                <a href="#projects" class="btn-secondary">View Architecture Case Studies</a>
+            </div>
+        </header>
+
+        <section id="projects">
+            <div class="section-header">
+                <h2>Enterprise Architecture Case Studies</h2>
+                <p>Key systems architected, scaled, and delivered in production.</p>
+            </div>
+
+            <div class="project-list">
+                <article class="project-card">
+                    <div class="project-top">
+                        <div>
+                            <div class="project-category">Multi-Tenant SaaS &amp; FinTech</div>
+                            <h3 class="project-title">Large-Scale School Management &amp; Payment Platform</h3>
+                        </div>
+                        <span class="role-pill">Role: Technical Lead</span>
+                    </div>
+                    <div class="project-grid">
+                        <div>
+                            <h4>The Challenge</h4>
+                            <p>Needed a unified, fault-tolerant platform supporting 12,000+ schools and 60,000+ active users with high-concurrency fee collections and zero duplicate transactions.</p>
+                        </div>
+                        <div>
+                            <h4>Architecture &amp; Solution</h4>
+                            <p>Led a 10-member engineering team to build an idempotent, event-driven payment reconciliation engine with webhook verification, Clean Architecture APIs, and optimized SQL indexing.</p>
+                        </div>
+                        <div>
+                            <h4>Business Impact</h4>
+                            <p>Eliminated payment mismatch discrepancies, accelerated API response times, and maintained 99.9% uptime across peak academic admission cycles.</p>
+                        </div>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">.NET Core Web API</span>
+                        <span class="tech-tag">Blazor</span>
+                        <span class="tech-tag">MS SQL Server</span>
+                        <span class="tech-tag">Dapper ORM</span>
+                        <span class="tech-tag">Payment Gateways</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-top">
+                        <div>
+                            <div class="project-category indigo">ERP &amp; Retail Automation</div>
+                            <h3 class="project-title">SAP Business One &amp; Multi-Store POS Integration Engine</h3>
+                        </div>
+                        <span class="role-pill">Role: Senior .NET Developer</span>
+                    </div>
+                    <div class="project-grid">
+                        <div>
+                            <h4>The Challenge</h4>
+                            <p>Retail branches and external e-commerce channels suffered from manual data entry delays, inventory mismatches, and delayed accounting postings into SAP Business One.</p>
+                        </div>
+                        <div>
+                            <h4>Architecture &amp; Solution</h4>
+                            <p>Engineered bi-directional REST middleware using C# and SAP DI API with background retry queues, automated invoice posting, and real-time stock synchronization.</p>
+                        </div>
+                        <div>
+                            <h4>Business Impact</h4>
+                            <p>Reduced daily accounting reconciliation from hours to real-time automated syncs and prevented overselling across multi-warehouse operations.</p>
+                        </div>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">C# / .NET</span>
+                        <span class="tech-tag">SAP Business One DI API</span>
+                        <span class="tech-tag">RESTful APIs</span>
+                        <span class="tech-tag">SQL Server</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-top">
+                        <div>
+                            <div class="project-category emerald">Enterprise Operations &amp; Cross-Platform</div>
+                            <h3 class="project-title">Enterprise Workflow, Approval &amp; Mobile Field Suite</h3>
+                        </div>
+                        <span class="role-pill">Role: Senior Full-Stack Engineer</span>
+                    </div>
+                    <div class="project-grid">
+                        <div>
+                            <h4>The Challenge</h4>
+                            <p>Distributed operations teams required secure, auditable multi-level approval workflows accessible across both desktop web portals and mobile devices.</p>
+                        </div>
+                        <div>
+                            <h4>Architecture &amp; Solution</h4>
+                            <p>Developed modular web frontends in Angular/Blazor and cross-platform mobile apps in Blazor MAUI, backed by JWT/RBAC security and full audit logging.</p>
+                        </div>
+                        <div>
+                            <h4>Business Impact</h4>
+                            <p>Cut approval turnaround times by 65% while ensuring strict compliance with enterprise audit and role-permission standards.</p>
+                        </div>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Blazor MAUI</span>
+                        <span class="tech-tag">Angular</span>
+                        <span class="tech-tag">Entity Framework Core</span>
+                        <span class="tech-tag">Azure DevOps CI/CD</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="skills">
+            <div class="section-header">
+                <h2>Core Technical Stack</h2>
+                <p>Production-tested technologies across backend, frontend, cloud, and ERP ecosystems.</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <h3>Backend &amp; Architecture</h3>
+                    <p>C#, .NET Core, ASP.NET Core, ASP.NET MVC, RESTful Web APIs, Microservices, Clean Architecture, SOLID Principles, Background Services, JWT / OAuth2 Security</p>
+                </div>
+                <div class="skill-box">
+                    <h3>Frontend &amp; Mobile</h3>
+                    <p>Blazor (Server &amp; WebAssembly), Blazor MAUI, Angular, TypeScript, JavaScript (ES6+), HTML5, CSS3</p>
+                </div>
+                <div class="skill-box">
+                    <h3>Database &amp; Performance</h3>
+                    <p>MS SQL Server, T-SQL, Stored Procedures, Query &amp; Index Optimization, Dapper ORM, Entity Framework / EF Core, High-Concurrency Transaction Handling</p>
+                </div>
+                <div class="skill-box">
+                    <h3>Integrations, Cloud &amp; DevOps</h3>
+                    <p>SAP Business One (SDK / DI API), Payment Gateways (Webhooks &amp; Reconciliation), Azure DevOps, CI/CD Pipelines, Git, Docker, Agile / Scrum Leadership</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <div class="section-header">
+                <h2>Leadership &amp; Experience Highlights</h2>
+                <p>11.6+ years of progressive software engineering and technical leadership.</p>
+            </div>
+
+            <div class="exp-list">
+                <div class="exp-item">
+                    <div class="exp-role">Technical Lead / Senior .NET Developer</div>
+                    <div class="exp-company">Blue Heads &bull; Enterprise SaaS &amp; Education Platforms</div>
+                    <p class="exp-desc">Spearheaded architecture, sprint planning, and code reviews for a 10-developer team. Designed scalable .NET Core APIs and Blazor interfaces serving 12,000+ institutions and 60,000+ active users.</p>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-role">Senior Software Engineer (.NET &amp; SAP Integration)</div>
+                    <div class="exp-company">Notetech Software (Vision33 Partner) &bull; ERP &amp; Enterprise Solutions</div>
+                    <p class="exp-desc">Delivered custom enterprise web applications and bi-directional SAP Business One integrations, automating inventory, finance, and POS workflows for global clients.</p>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-role">Software Developer (.NET Full Stack)</div>
+                    <div class="exp-company">Arjuna Natural Ltd &bull; Manufacturing &amp; Corporate Systems</div>
+                    <p class="exp-desc">Built and maintained internal enterprise applications, reporting dashboards, and SQL Server databases supporting manufacturing, quality assurance, and supply chain operations.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer id="contact">
+            <h2>Let&rsquo;s Build Scalable Systems Together</h2>
+            <p>Currently in Dubai, UAE and available for immediate joining for Senior .NET Developer, Full-Stack .NET, or Technical Lead roles.</p>
+            <div class="cta-group" style="justify-content: center;">
+                <a href="mailto:shinkuraj@gmail.com" class="btn-primary btn-large">shinkuraj@gmail.com</a>
+                <a href="tel:+971556714336" class="btn-secondary">+971 55 671 4336</a>
+            </div>
+            <div class="copyright">&copy; 2026 Shinkuraj AB. Built with HTML5 &amp; CSS3.</div>
+        </footer>
+    </div>
+
+</body>
+</html>
